@@ -1,4 +1,4 @@
-const API_URL = "http://api.orcaxo.com/api/rates/iq/";
+const API_URL = "https://api.orcaxo.com/api/rates/iq/";
 const METALS_URL = "https://xaus.com/api/v1/spot?compact=1";
 const USD_PER_QUOTE = 100;
 const TROY_OUNCE_GRAMS = 31.1034768;

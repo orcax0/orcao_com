@@ -1,4 +1,4 @@
-const API_URL = "http://api.orcaxo.com/api/rates/ye/";
+const API_URL = "https://api.orcaxo.com/api/rates/ye/";
 
 let allRates = [];
 let cryptoRates = [];

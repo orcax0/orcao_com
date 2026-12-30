@@ -1,4 +1,4 @@
-const API_URL = "http://api.orcaxo.com/api/rates/eg/";
+const API_URL = "https://api.orcaxo.com/api/rates/eg/";
 const COUNTRY = "egypt";
 const CURRENCY = "EGP";
 const CACHE_KEY = "orcaxo-egypt-v1";

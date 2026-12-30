@@ -1,5 +1,5 @@
 // API التجريبي الحالي. عنوان الشبكة المحلية للتطوير فقط؛ قبل النشر يجب استبداله بعنوان HTTPS عام.
-const API_URL = "http://api.orcaxo.com/api/rates/ly/";
+const API_URL = "https://api.orcaxo.com/api/rates/ly/";
 
 let rates = [];
 let activeTab = "fiat";

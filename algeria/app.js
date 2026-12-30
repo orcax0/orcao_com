@@ -1,4 +1,4 @@
-const API_URL = "http://api.orcaxo.com/api/rates/dz/";
+const API_URL = "https://api.orcaxo.com/api/rates/dz/";
 const dz = "algeria";
 const CURRENCY = "DZD";
 const CACHE_KEY = "orcaxo-algeria-v1";

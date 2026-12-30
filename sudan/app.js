@@ -1,4 +1,4 @@
-const API_URL="http://api.orcaxo.com/api/rates/sd/";
+const API_URL="https://api.orcaxo.com/api/rates/sd/";
 let allRates=[],cryptoRates=[],activeTab='official',deferredPrompt=null,calculatorSource='sdg',cryptoMarket='parallel',apiFetchedAt=null,apiIsStale=false,cryptoSource='';
 const API_CACHE_KEY='sudan-rates-api-cache-v2';
 const $=id=>document.getElementById(id),fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:4}),num=x=>Number.isFinite(Number(x))?Number(x):NaN,fmtSmall=new Intl.NumberFormat('en-US',{maximumSignificantDigits:4}),price=x=>{const n=num(x);if(!Number.isFinite(n))return'—';return n!==0&&Math.abs(n)<0.01?fmtSmall.format(n):fmt.format(n)};
