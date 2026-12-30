@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://orcaxo.com/sitemap.xml

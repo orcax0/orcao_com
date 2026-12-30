@@ -1,0 +1,99 @@
+
+:root{--bg-main:#f5f6f8;--bg-card:#ffffff;--bg-hover:#f1f2f4;--accent:#d62828;--gold:#b42318;--text-main:#171717;--text-muted:#667085;--border:#e2e5e9;--danger:#b42318}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{background:var(--bg-main);color:var(--text-main);padding-bottom:70px;line-height:1.6}
+.navbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--bg-card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-logo,.logo-fallback{width:44px;height:44px;border-radius:10px;object-fit:cover;border:2px solid var(--accent);flex-shrink:0}.logo-fallback{background:var(--accent);color:#1f2937;font-weight:900;align-items:center;justify-content:center}.brand-info h1{font-size:1.15rem;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.brand-info p{font-size:.72rem;color:var(--text-muted)}.badge{background:#d6282815;color:var(--accent);font-size:.68rem;padding:1px 8px;border-radius:20px;border:1px solid var(--accent)}
+.install-btn,.install-confirm{background:var(--accent);color:#ffffff;border:0;padding:8px 12px;border-radius:8px;font-weight:800;font-size:.8rem;cursor:pointer}.ad-banner{background:#ffffff;border:1px dashed var(--border);color:var(--text-muted);text-align:center;font-size:.75rem;display:flex;align-items:center;justify-content:center}.top-ad{height:55px;margin:8px 16px;border-radius:8px}.mid-ad{height:90px;margin:8px 0;border-radius:10px;grid-column:1/-1}.bottom-ad{position:fixed;bottom:0;left:0;right:0;height:55px;z-index:99;border-top:1px solid var(--border)}
+.ticker-wrap{background:#ffffff;padding:6px 0;overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--border)}.ticker{display:inline-block;padding-right:100%;animation:ticker 22s linear infinite;font-size:.8rem;color:var(--gold)}@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.tabs{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;scrollbar-width:none}.tab-btn{background:var(--bg-card);color:var(--text-muted);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-weight:700;font-size:.85rem;white-space:nowrap;cursor:pointer}.tab-btn.active{background:var(--accent);color:#ffffff;border-color:var(--accent)}.container{max-width:850px;margin:0 auto;padding:0 16px}.search-box{display:flex;gap:10px;flex-wrap:wrap}.search-box input{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);color:#1f2937;margin-bottom:14px;outline:none}.crypto-market-control{display:flex;align-items:center;gap:8px;color:var(--text-muted);font-size:.8rem;margin-bottom:12px}.crypto-market-control select,.calculator select,.calculator input{background:#ffffff;color:#1f2937;border:1px solid var(--border);border-radius:8px;padding:10px;min-width:0}
+.rates-grid{display:grid;grid-template-columns:1fr;gap:10px}.rate-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0}.currency-meta{display:flex;align-items:center;gap:10px;min-width:0}.currency-icon{width:38px;height:38px;background:var(--bg-main);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;color:var(--accent);flex-shrink:0}.currency-name h3{font-size:.95rem;font-weight:700}.currency-name span{font-size:.75rem;color:var(--text-muted)}.prices-box{display:flex;gap:14px;text-align:left;flex-wrap:wrap;justify-content:flex-end}.price-item label{display:block;font-size:.7rem;color:var(--text-muted)}.price-item strong{font-size:1rem;color:var(--accent);font-variant-numeric:tabular-nums}.price-item.sell strong{color:#fb7185}.rate-details{font-size:.7rem;color:var(--text-muted);margin-top:5px}.state-message{padding:22px;text-align:center;color:var(--text-muted);background:var(--bg-card);border:1px solid var(--border);border-radius:10px}.state-message.error{color:var(--danger)}
+.calculator{margin:22px 0;padding:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px}.calculator-heading h2{font-size:1.1rem}.calculator-heading p,.calculator-result small{font-size:.8rem;color:var(--text-muted)}.calculator-fields{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}.calculator-field{display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:var(--text-muted)}.calculator-field select,.calculator-field input{width:100%;padding:11px;background:#ffffff;color:#1f2937;border:1px solid var(--border);border-radius:8px}.calculator-result{display:flex;flex-direction:column;gap:4px;padding:12px;background:#f1f2f4;border-radius:9px}.calculator-result strong{font-size:.85rem}.seo-section{padding-top:20px;padding-bottom:25px;color:var(--text-muted);font-size:.85rem}.seo-section section{margin-bottom:20px}.seo-section h2{font-size:1rem;color:var(--text-main);margin-bottom:8px}.seo-section p{margin:7px 0}.seo-section details{padding:10px 0;border-bottom:1px solid var(--border)}.seo-section summary{color:var(--text-main);cursor:pointer}.seo-disclaimer{font-size:.75rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.install-prompt{position:fixed;inset:0;z-index:200;background:#000b;display:flex;align-items:flex-end;justify-content:center;padding:16px}.install-prompt[hidden]{display:none}.install-card{width:min(100%,440px);background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:22px;position:relative;text-align:center}.install-close{position:absolute;left:12px;top:8px;background:none;color:#1f2937;border:0;font-size:1.6rem}.install-card-icon{font-size:2rem}.install-eyebrow,.install-footnote{color:var(--text-muted);font-size:.75rem}.install-card h2{margin:6px 0}.install-card>p{margin:8px 0}.install-help{text-align:right;font-size:.85rem;margin:12px 0}.install-confirm,.install-later{width:100%;padding:11px;border-radius:9px;margin-top:8px}.install-later{background:transparent;color:var(--text-muted);border:1px solid var(--border)}
+@media(min-width:620px){.rates-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calculator-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.rate-card{align-items:flex-start;flex-direction:column}.prices-box{width:100%;justify-content:space-between;text-align:right}}
+@media(max-width:420px){.navbar{padding:10px}.brand{gap:8px}.brand-logo,.logo-fallback{width:40px;height:40px}.brand-info h1{font-size:1rem}.install-btn{padding:7px 9px}.rate-card{padding:11px}.prices-box{gap:9px}.price-item strong{font-size:.9rem}}
+
+#crypto-last-update{font-size:.7rem;color:var(--text-muted)}
+
+.crypto-tools{background:#fff;border:1px solid var(--border);border-right:4px solid var(--accent);border-radius:12px;padding:13px 14px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px;color:var(--text-main);font-size:.84rem}.crypto-tools[hidden]{display:none}.crypto-rate-row{display:flex;gap:8px;flex-wrap:wrap}.crypto-rate-row input{flex:1;min-width:150px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:#171717}.crypto-rate-row button{border:0;border-radius:8px;padding:9px 12px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}.crypto-tools small{color:var(--text-muted)}.price-item strong{color:#b42318}.price-item.sell strong{color:#171717}.currency-icon{background:#fff0f0}.logo-fallback{background:var(--accent);color:#fff}.install-card{background:#fff;color:#171717}.install-close{color:#171717}.install-later{color:var(--text-muted)}.ad-banner{background:#fff}
+
+/* ===== v2: تنظيم كروت الأسعار (حل تداخل الأرقام) ===== */
+.rate-card{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch;padding:14px}
+.currency-meta{display:flex;align-items:center;gap:12px;min-width:0}
+.currency-name{min-width:0;flex:1}
+.currency-name h3{font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+.currency-sub{display:block;margin-top:2px;font-size:.75rem;color:var(--text-muted)}
+.currency-code{font-weight:700}
+.prices-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;width:100%;text-align:right;justify-content:stretch}
+.price-item{min-width:0;padding:8px 10px;background:#f7f8fa;border:1px solid var(--border);border-radius:10px}
+.price-item label{display:block;margin-bottom:2px;font-size:.72rem;color:var(--text-muted)}
+.price-item strong{display:flex;align-items:baseline;justify-content:flex-end;gap:5px;direction:ltr;font-size:1.05rem;line-height:1.3;overflow-wrap:anywhere}
+.price-item .unit{font-size:.72rem;font-weight:600;color:var(--text-muted)}
+.rate-details{margin:0;font-size:.7rem;line-height:1.6;color:var(--text-muted)}
+.crypto-card .prices-box{grid-template-columns:minmax(0,1fr)}
+.crypto-card .price-item{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.crypto-card .price-item label{margin:0;font-size:.8rem}
+@media(max-width:420px){.rate-card{padding:12px}.price-item strong{font-size:1rem}}
+
+/* ===== v2: قوائم قسم الـ SEO ===== */
+.seo-section ul{margin:7px 0;padding-inline-start:20px}
+.seo-section li{margin:4px 0}
+
+/* Iraq adaptation */
+.logo-placeholder{background:transparent;border:1px dashed var(--border);box-shadow:none}
+.crypto-rate-row select{flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:#171717}
+.crypto-rate-row button{white-space:nowrap}
+
+.city-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.city-grid article{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px}
+.city-grid h3{margin:0 0 6px;font-size:15px}.city-grid p{margin:0;font-size:13px;color:#555}
+.kw-list{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.kw-list li{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:4px 10px;font-size:12px;color:#444}
+
+/* API snapshot status */
+#last-update.stale-data{color:#b45309;font-weight:700}
+
+
+
+/* Iraq Sarf Logo */
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  background: #171717;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+
+/* Orcaxo platform navigation */
+.orcaxo-platform-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 16px 0;
+  color: #7dd3fc;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.orcaxo-platform-link span {
+  color: #94a3b8;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.orcaxo-platform-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+/* Orcaxo shared premium palette */
+:root{--bg-main:#050b16;--bg-card:#0c1728;--bg-hover:#14243b;--accent:#d7a63e;--gold:#f0c45e;--text-main:#f4f6fb;--text-muted:#a0aec1;--border:#283a54}
+body{background:radial-gradient(ellipse at 50% -20%,#1b2c46 0,#081222 48%,#040914 100%);color:var(--text-main)}
+.navbar,.ticker-wrap,.calculator,.install-card,.ad-banner,.rate-card,.price-item,.calculator-result{background:#0c1728;color:var(--text-main);border-color:#283a54}
+.tab-btn.active,.install-btn,.install-confirm{background:linear-gradient(135deg,#f1c45e,#a66d17);color:#1b160b;border-color:#e7b84f}
+.price-item strong,.ticker{color:#f0c45e}.search-box input,.calculator-field input,.calculator-field select,.crypto-market-control select{background:#07101e;color:#f4f6fb;border-color:#283a54}
+.badge{background:#e7b84f1a;color:#ffdf8a;border-color:#e7b84f}.currency-icon{background:#14243b;border-color:#344965;color:#ffdf8a}
+.seo-section{color:#a0aec1}.seo-section h2,.seo-section summary{color:#f4f6fb}

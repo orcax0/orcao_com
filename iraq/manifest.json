@@ -1,0 +1,21 @@
+{
+  "name": "العراق صرف - أسعار العملات والذهب",
+  "short_name": "العراق صرف",
+  "description": "أسعار الدولار في المدن العراقية والصيرفات والعملات والذهب والفضة",
+  "start_url": "/iraq/",
+  "scope": "/iraq/",
+  "display": "standalone",
+  "background_color": "#050b16",
+  "theme_color": "#080d16",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "../orcaxo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "/iraq/"
+}

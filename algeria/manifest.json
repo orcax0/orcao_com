@@ -1,0 +1,25 @@
+{
+  "id": "/algeria/",
+  "name": "Orcaxo - أسعار الجزائر",
+  "short_name": "Orcaxo الجزائر",
+  "description": "تابع أسعار صرف العملات في الجزائر، سعر اليورو والدولار مقابل الدينار الجزائري، أسعار العملات الأجنبية والذهب والفضة، وحاسبة تحويل العملات وأسعار الكريبتو.",
+  "start_url": "/algeria/",
+  "scope": "/algeria/",
+  "display": "standalone",
+  "background_color": "#050b16",
+  "theme_color": "#080d16",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "../orcaxo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "finance",
+    "business"
+  ]
+}

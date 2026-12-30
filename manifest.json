@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Orcaxo - الأسواق المالية العربية",
+  "short_name": "Orcaxo",
+  "description": "منصة Orcaxo لمتابعة العملات والمعادن والعملات الرقمية في سبعة أسواق عربية.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050b16",
+  "theme_color": "#050b16",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "orcaxo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "finance",
+    "business"
+  ]
+}

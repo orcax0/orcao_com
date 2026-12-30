@@ -1,0 +1,25 @@
+{
+  "id": "/egypt/",
+  "name": "Orcaxo - أسعار مصر",
+  "short_name": "Orcaxo مصر",
+  "description": "تابع سعر الدولار اليوم في مصر مقابل الجنيه المصري، وأسعار اليورو والريال السعودي والعملات الأجنبية، وأسعار الذهب عيار 24 و21 و18 والفضة، مع حاسبة تحويل العملات وأسعار العملات الرقمية.",
+  "start_url": "/egypt/",
+  "scope": "/egypt/",
+  "display": "standalone",
+  "background_color": "#050b16",
+  "theme_color": "#080d16",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "../orcaxo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "finance",
+    "business"
+  ]
+}

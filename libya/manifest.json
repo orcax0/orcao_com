@@ -1,0 +1,30 @@
+{
+  "name": "السيل - أسعار العملات والذهب في ليبيا",
+  "short_name": "السيل",
+  "description": "أسعار الدولار والعملات والذهب والفضة في ليبيا مع حاسبة تحويل، وحفظ آخر الأسعار عند انقطاع الاتصال.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/libya/",
+  "scope": "/libya/",
+  "display": "standalone",
+  "background_color": "#050b16",
+  "theme_color": "#080d16",
+  "icons": [
+    {
+      "src": "../orcaxo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "/libya/",
+  "categories": [
+    "finance",
+    "business"
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "prefer_related_applications": false
+}

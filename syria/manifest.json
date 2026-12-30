@@ -1,0 +1,25 @@
+{
+  "id": "/syria/",
+  "name": "Orcaxo - أسعار سوريا",
+  "short_name": "Orcaxo سوريا",
+  "description": "تابع سعر الدولار اليوم في سوريا مقابل الليرة السورية، وأسعار العملات العربية والأجنبية، وأسعار الذهب والفضة، مع حاسبة تحويل العملات وأسعار العملات الرقمية.",
+  "start_url": "/syria/",
+  "scope": "/syria/",
+  "display": "standalone",
+  "background_color": "#050b16",
+  "theme_color": "#080d16",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "../orcaxo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "finance",
+    "business"
+  ]
+}
