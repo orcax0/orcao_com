@@ -135,3 +135,4 @@ body{background:radial-gradient(ellipse at 50% -20%,#1b2c46 0,#081222 48%,#04091
 .news li { padding: 10px 0; border-bottom: 1px solid rgba(128,128,128,.25); line-height: 1.7; }
 .news li a { text-decoration: none; }
 .news li small { opacity: .65; }
+.news .ad-slot { text-align: center; opacity: .6; padding: 24px 0; }

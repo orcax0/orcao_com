@@ -481,9 +481,23 @@ async function loadNews() {
     const data = await r.json();
     const list = document.getElementById("news-list");
     if (!list) return;
-    list.innerHTML = data.news.map(n =>
-      `<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}</a> <small>${n.source || ""}</small></li>`
-    ).join("");
+    const ad = '<li class="ad-slot">مساحة إعلانية (300×250)</li>';
+    let html = ad;
+    data.news.forEach((n, i) => {
+      html += `<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}</a> <small>${n.source || ""}</small></li>`;
+      if ((i + 1) % 8 === 0) html += ad;
+    });
+    list.innerHTML = html + ad;
   } catch (e) { console.warn("news", e); }
 }
 loadNews();
+
+document.querySelectorAll(".tab-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const isNews = button.dataset.tab === "news";
+    document.getElementById("news-section").hidden = !isNews;
+    document.getElementById("rates-list").hidden = isNews;
+    document.querySelector(".search-box").hidden = isNews;
+    document.querySelector(".calculator").hidden = isNews;
+  });
+});
