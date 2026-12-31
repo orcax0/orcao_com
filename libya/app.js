@@ -474,3 +474,16 @@ restoreRatesLocally();
 loadRates();
 setInterval(loadRates, 60000);
 setInterval(updateLastUpdateLabel, 15000);
+
+async function loadNews() {
+  try {
+    const r = await fetch("https://api.orcaxo.com/api/news/ly/", { cache: "no-store" });
+    const data = await r.json();
+    const list = document.getElementById("news-list");
+    if (!list) return;
+    list.innerHTML = data.news.map(n =>
+      `<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}</a> <small>${n.source || ""}</small></li>`
+    ).join("");
+  } catch (e) { console.warn("news", e); }
+}
+loadNews();
