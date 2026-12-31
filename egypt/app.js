@@ -21,3 +21,27 @@ async function load(){try{const r=await fetch(API_URL,{cache:"no-store"});if(!r.
 $("search").addEventListener("input",render);$("refresh").addEventListener("click",load);$("calcRate").addEventListener("change",()=>calculate("local"));$("localAmount").addEventListener("input",()=>calculate("local"));$("foreignAmount").addEventListener("input",()=>calculate("foreign"));document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.kind;document.querySelectorAll("[data-kind]").forEach(x=>x.classList.toggle("active",x===b));render();}));
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("installBtn").hidden=false;});$("installBtn").addEventListener("click",async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("installBtn").hidden=true;});
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));restore();load();setInterval(load,60000);setInterval(label,15000);
+
+async function loadNews() {
+  try {
+    const r = await fetch("https://api.orcaxo.com/api/news/eg/", {cache:"no-store"});
+    const data = await r.json();
+    const list = document.getElementById("news-list");
+    if (!list) return;
+    const ad = '<li class="ad-slot">مساحة إعلانية (300×250)</li>';
+    let html = ad;
+    data.news.forEach((n,i) => {
+      html += `<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}</a> <small>${n.source||""}</small></li>`;
+      if ((i+1)%8===0) html += ad;
+    });
+    list.innerHTML = html + ad;
+  } catch(e) { console.warn("news",e); }
+}
+loadNews();
+document.querySelectorAll("[data-kind]").forEach(button => {
+  button.addEventListener("click", () => {
+    const isNews = button.dataset.kind === "news";
+    document.getElementById("news-section").hidden = !isNews;
+    document.querySelectorAll("#rates,.tools,.calc").forEach(el => el.hidden = isNews);
+  });
+});

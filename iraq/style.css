@@ -97,3 +97,11 @@ body{background:radial-gradient(ellipse at 50% -20%,#1b2c46 0,#081222 48%,#04091
 .price-item strong,.ticker{color:#f0c45e}.search-box input,.calculator-field input,.calculator-field select,.crypto-market-control select{background:#07101e;color:#f4f6fb;border-color:#283a54}
 .badge{background:#e7b84f1a;color:#ffdf8a;border-color:#e7b84f}.currency-icon{background:#14243b;border-color:#344965;color:#ffdf8a}
 .seo-section{color:#a0aec1}.seo-section h2,.seo-section summary{color:#f4f6fb}
+
+[hidden]{display:none!important}
+.news{margin-top:24px}
+.news ul{list-style:none;padding:0;margin:0}
+.news li{padding:10px 0;border-bottom:1px solid rgba(128,128,128,.25);line-height:1.7}
+.news li a{text-decoration:none;color:inherit}
+.news li small{opacity:.65}
+.news .ad-slot{text-align:center;opacity:.6;padding:24px 0}

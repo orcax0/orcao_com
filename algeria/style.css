@@ -4,3 +4,11 @@
 .mid-ad{height:90px;margin:8px 0;border-radius:10px;grid-column:1/-1}
 .bottom-ad{position:fixed;bottom:0;left:0;right:0;height:55px;z-index:99;border-top:1px solid #283a54}
 body{padding-bottom:65px}
+
+[hidden]{display:none!important}
+.news{margin-top:24px}
+.news ul{list-style:none;padding:0;margin:0}
+.news li{padding:10px 0;border-bottom:1px solid rgba(128,128,128,.25);line-height:1.7}
+.news li a{text-decoration:none;color:inherit}
+.news li small{opacity:.65}
+.news .ad-slot{text-align:center;opacity:.6;padding:24px 0}
