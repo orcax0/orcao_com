@@ -57,3 +57,7 @@ body{background:radial-gradient(ellipse at 50% -20%,#1b2c46 0,#081222 48%,#04091
 .news li a{text-decoration:none;color:inherit}
 .news li small{opacity:.65}
 .news .ad-slot{text-align:center;opacity:.6;padding:24px 0}
+.share-btn{position:fixed;left:14px;bottom:70px;z-index:100;background:linear-gradient(135deg,#f1c45e,#a66d17);color:#1b160b;border:0;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.share-menu{position:fixed;left:14px;bottom:122px;z-index:100;background:#0c1728;border:1px solid #283a54;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px;min-width:170px}
+.share-menu a,.share-menu button{color:#f4f6fb;text-decoration:none;background:none;border:0;text-align:right;padding:9px 12px;border-radius:9px;cursor:pointer;font-size:.92rem}
+.share-menu a:hover,.share-menu button:hover{background:#14243b}
