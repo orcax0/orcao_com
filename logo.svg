@@ -1,0 +1,8 @@
+[STRIPPED 64 bytes]
+<circle cx="100" cy="100" r="72" fill="none" stroke="#F5BA2E" stroke-width="17" opacity=".28"/>
+<path d="M164 62 A72 72 0 1 0 176 96" fill="none" stroke="#F5BA2E" stroke-width="17" stroke-linecap="round"/>
+<polyline points="52,138 78,116 96,126 140,72" fill="none" stroke="#F5BA2E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 66 L143 64 L141 89" fill="none" stroke="#F5BA2E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#F5BA2E"><rect x="72" y="128" width="8" height="18" rx="2"/><rect x="94" y="120" width="8" height="22" rx="2"/><rect x="116" y="110" width="8" height="26" rx="2"/></g>
+<g stroke="#F5BA2E" stroke-width="3"><line x1="76" y1="122" x2="76" y2="152"/><line x1="98" y1="114" x2="98" y2="148"/><line x1="120" y1="104" x2="120" y2="142"/></g>
+</svg>
