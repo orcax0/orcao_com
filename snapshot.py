@@ -66,6 +66,11 @@ def src_obour():
 SOURCES=[src_ikhtarly,src_server]
 GROUPS=[("food","أسعار المواد الغذائية الأساسية في مصر","أرز|مصري سكر زيت|طعام مكرونة شعرية عدس فول|مدمس|معلب=مدمس|معلب صلصة|طماطم شاي|ناعم سمن|نباتي دقيق|أبيض بيض جبنة|بيضاء جبنة|رومي لبن|كامل|الدسم=كامل|الدسم".split()),
 ("meat","أسعار اللحوم والدواجن والأسماك في مصر","فرخة|كاملة صدور|فراخ لحم|مفروم".split())]
+KW={"food":["سعر السكر اليوم","سعر الأرز اليوم","سعر زيت الطعام","سعر المكرونة","سعر العدس","سعر الدقيق","سعر الشاي","سعر البيض اليوم","سعر الجبنة الرومي","سعر اللبن"],
+"meat":["سعر اللحم المفروم اليوم","سعر الفراخ اليوم","سعر صدور الفراخ","أسعار الأسماك اليوم","سعر البلطي اليوم","سعر الجمبري اليوم","سعر البوري","أسعار السمك في سوق العبور"],
+"veg":["أسعار الخضار اليوم","سعر الطماطم اليوم","سعر البطاطس اليوم","سعر البصل اليوم","سعر الثوم","سعر الخيار","أسعار الفاكهة اليوم","سعر البرتقال","سعر الموز","أسعار سوق العبور اليوم"]}
+def kw_html(gid):
+ return "<h3>عمليات بحث شائعة</h3><ul>"+"".join(f"<li>{k}</li>" for k in KW.get(gid,[]))+"</ul>"
 try:
  merged={};date=""
  for src in SOURCES:
@@ -89,9 +94,9 @@ try:
    if x: cards_g.append(f"<article class=card><h3>{disp}</h3><p>أرخص سعر: {x['store']}</p><p><b>{num(x['price'])} جنيه / {x['unit']}</b></p></article>")
   extra=""
   if gid=="meat" and ob_cards("fish"): extra=f"<h2>أسعار الأسماك والجمبري جملة سوق العبور</h2><p class=note>سعر الجملة من وإلى · تاريخ السوق: {ob_date}</p><div class=grid>"+ob_cards("fish")+"</div>"
-  if cards_g or extra: out.append(f"<section class=\"seo goods\" id=\"goods-{gid}\" hidden><h2>{title}</h2><p class=note>أرخص سعر في المتاجر الكبرى · آخر تحديث من مواقع المتاجر: {date}</p><div class=grid>"+"".join(cards_g)+"</div>"+extra+"</section>")
+  if cards_g or extra: out.append(f"<section class=\"seo goods\" id=\"goods-{gid}\" hidden><h2>{title}</h2><p class=note>أرخص سعر في المتاجر الكبرى · آخر تحديث من مواقع المتاجر: {date}</p><div class=grid>"+"".join(cards_g)+"</div>"+extra+kw_html(gid)+"</section>")
  if ob_cards("veg"):
-  out.append(f"<section class=\"seo goods\" id=\"goods-veg\" hidden><h2>أسعار الخضار والفاكهة جملة سوق العبور</h2><p class=note>سعر الجملة من وإلى حسب المزاد الصباحي · تاريخ السوق: {ob_date}</p><div class=grid>"+ob_cards("veg")+"</div><h2>أسعار الفاكهة جملة سوق العبور</h2><div class=grid>"+ob_cards("fruit")+"</div></section>")
+  out.append(f"<section class=\"seo goods\" id=\"goods-veg\" hidden><h2>أسعار الخضار والفاكهة جملة سوق العبور</h2><p class=note>سعر الجملة من وإلى حسب المزاد الصباحي · تاريخ السوق: {ob_date}</p><div class=grid>"+ob_cards("veg")+"</div><h2>أسعار الفاكهة جملة سوق العبور</h2><div class=grid>"+ob_cards("fruit")+"</div>"+kw_html("veg")+"</section>")
  if out:
   s=open("egypt/index.html").read()
   s=re.sub(r"<!--GOODS-->.*?<!--/GOODS-->","<!--GOODS-->"+"".join(out)+"<!--/GOODS-->",s,flags=re.S)
