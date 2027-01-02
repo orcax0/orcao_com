@@ -1,3 +1,6 @@
+const ORD="USD EUR GBP SAR AED KWD QAR OMR BHD JOD EGP MAD TND CHF CNY TRY CAD AUD INR GOLD24 GOLD21 GOLD18 GOLDPOUND XAG XAG999".split(" "),MORD="parallel cash aden baghdad official banks cheque sanaa baghdad_sayrafat basra erbil sulaymaniyah duhok mosul kirkuk najaf karbala competitive metals".split(" ");
+const LAB={parallel:"السوق الموازي",official:"السعر الرسمي",metals:"الذهب والفضة",competitive:"أسعار العملات والذهب",cash:"النقدي",cheque:"الصكوك",banks:"البنوك",aden:"أسعار عدن",sanaa:"أسعار صنعاء"};
+function cmpRate(a,b){const ma=MORD.indexOf(a.market),mb=MORD.indexOf(b.market);if(ma!==mb)return (ma<0?99:ma)-(mb<0?99:mb);const ia=ORD.indexOf(a.symbol||a.asset_code||""),ib=ORD.indexOf(b.symbol||b.asset_code||"");return (ia<0?99:ia)-(ib<0?99:ib);}
 const API_URL = "https://api.orcaxo.com/api/rates/iq/";
 const METALS_URL = "https://xaus.com/api/v1/spot?compact=1";
 const USD_PER_QUOTE = 100;
@@ -95,7 +98,7 @@ function syncMetalRate() {
     ? 'أسعار الذهب والفضة محسوبة بالدينار وفق سعر الدولار المختار.'
     : 'في انتظار أسعار الدولار من الخادم';
 }
-function list() {
+function list0() {
   if (activeTab === 'cities') return allRates.filter(x => x.kind === 'currency' && CITY_MARKETS.includes(x.market));
   if (activeTab === 'sayrafat') return allRates.filter(x => x.market === 'baghdad_sayrafat');
   if (activeTab === 'gold') return buildMetalRows();
@@ -334,3 +337,5 @@ document.querySelectorAll(".tab-btn").forEach(button => {
   };
   document.body.append(b);
 })();
+
+function list(){return list0().slice().sort(cmpRate);}

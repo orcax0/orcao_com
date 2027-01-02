@@ -1,3 +1,6 @@
+const ORD="USD EUR GBP SAR AED KWD QAR OMR BHD JOD EGP MAD TND CHF CNY TRY CAD AUD INR GOLD24 GOLD21 GOLD18 GOLDPOUND XAG XAG999".split(" "),MORD="parallel cash aden baghdad official banks cheque sanaa baghdad_sayrafat basra erbil sulaymaniyah duhok mosul kirkuk najaf karbala competitive metals".split(" ");
+const LAB={parallel:"السوق الموازي",official:"السعر الرسمي",metals:"الذهب والفضة",competitive:"أسعار العملات والذهب",cash:"النقدي",cheque:"الصكوك",banks:"البنوك",aden:"أسعار عدن",sanaa:"أسعار صنعاء"};
+function cmpRate(a,b){const ma=MORD.indexOf(a.market),mb=MORD.indexOf(b.market);if(ma!==mb)return (ma<0?99:ma)-(mb<0?99:mb);const ia=ORD.indexOf(a.symbol||a.asset_code||""),ib=ORD.indexOf(b.symbol||b.asset_code||"");return (ia<0?99:ia)-(ib<0?99:ib);}
 const API_URL="https://api.orcaxo.com/api/rates/sd/";
 let allRates=[],cryptoRates=[],activeTab='official',deferredPrompt=null,calculatorSource='sdg',cryptoMarket='parallel',apiFetchedAt=null,apiIsStale=false,cryptoSource='';
 const API_CACHE_KEY='sudan-rates-api-cache-v2';
@@ -7,7 +10,7 @@ const icons={USD:'$',EUR:'€',GBP:'£',SAR:'ر.س',AED:'د.إ',EGP:'E£',LYD:'�
 function normalize(x){return {...x,symbol:String(x.asset_code||x.symbol||'').toUpperCase(),name:x.name||names[x.asset_code]||x.asset_code,kind:String(x.kind||'').toLowerCase(),market:String(x.market||x.type||'').toLowerCase(),price:num(x.price),buy:num(x.buy),sell:num(x.sell),unit:x.unit||'وحدة'}}
 function usdRow(market){if(market==='official')market='banks';return allRates.find(x=>x.symbol==='USD'&&x.market===market&&x.kind==='currency')}
 function usdRate(market,side='sell'){const x=usdRow(market);return x?num(x[side])||num(x.price):NaN}
-function list(){if(activeTab==='official')return allRates.filter(x=>x.market==='banks'&&x.symbol==='USD'&&x.kind==='currency');if(activeTab==='parallel')return allRates.filter(x=>x.market==='parallel'&&x.kind==='currency');if(activeTab==='gold')return allRates.filter(x=>x.kind==='metal');if(activeTab==='crypto')return cryptoRates;return[]}
+function list0(){if(activeTab==='official')return allRates.filter(x=>x.market==='banks'&&x.symbol==='USD'&&x.kind==='currency');if(activeTab==='parallel')return allRates.filter(x=>x.market==='parallel'&&x.kind==='currency');if(activeTab==='gold')return allRates.filter(x=>x.kind==='metal');if(activeTab==='crypto')return cryptoRates;return[]}
 function icon(x){return icons[x.symbol]||(x.kind==='metal'?'🪙':x.kind==='crypto'?'₿':'💱')}
 function card(x){const el=document.createElement('article');el.className='rate-card';const meta=document.createElement('div');meta.className='currency-meta';const ico=document.createElement('div');ico.className='currency-icon';ico.textContent=icon(x);const nm=document.createElement('div');nm.className='currency-name';const h=document.createElement('h3');h.textContent=x.name;const sub=document.createElement('span');sub.textContent=x.symbol+(x.unit?' · '+x.unit:'');nm.append(h,sub);meta.append(ico,nm);const prices=document.createElement('div');prices.className='prices-box';
 if(x.kind==='crypto'){const usd=num(x.price_usd),rate=usdRate(cryptoMarket,'sell'),sdg=usd*rate;prices.append(priceItem('بالدولار',price(usd)+' $'),priceItem('بالجنيه السوداني',Number.isFinite(sdg)?price(sdg)+' ج.س':'—'));const d=document.createElement('p');d.className='rate-details';d.textContent='المصدر: '+(x.source||'Binance')+' · التحويل بسعر الدولار '+(cryptoMarket==='parallel'?'في السوق الموازي':'الرسمي');el.append(meta,prices,d);return el}
@@ -131,3 +134,5 @@ document.querySelectorAll(".tab-btn").forEach(button => {
   };
   document.body.append(b);
 })();
+
+function list(){return list0().slice().sort(cmpRate);}
