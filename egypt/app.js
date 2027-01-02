@@ -46,6 +46,7 @@ document.querySelectorAll("[data-kind]").forEach(button => {
     const k = button.dataset.kind;
     document.getElementById("news-section").hidden = k !== "news";
     document.querySelectorAll(".goods").forEach(el => el.hidden = el.id !== "goods-" + k);
+    document.querySelectorAll(".seo:not(.goods)").forEach(el => el.hidden = ["news","food","meat","veg"].includes(k));
     document.querySelectorAll("#rates,.tools,.calc").forEach(el => el.hidden = ["news","food","meat","veg"].includes(k));
   });
 });
