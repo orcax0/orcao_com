@@ -52,10 +52,20 @@ def src_ikhtarly():
 def src_server():
  d=json.load(urllib.request.urlopen("https://api.orcaxo.com/api/goods/eg/",timeout=15))
  return d.get("date",""),{x["name"]:{"price":float(x["price"]),"unit":x.get("unit","كجم"),"store":x.get("store","")} for x in d.get("items",[])}
+def src_obour():
+ req=urllib.request.Request("http://www.oboormarket.org.eg/Prices_ar.aspx",headers={"User-Agent":"Mozilla"})
+ h=urllib.request.urlopen(req,timeout=25).read().decode("utf8","ignore")
+ date=(re.search(r"تاريخ اليوم : ([^<]+)",h) or [None,""])[1].strip()
+ items=[];cat="veg"
+ for un,n,lo,hi in re.findall(r"class=.status.>([^<]+)</span>.*?<h5[^>]*>([^<]+)</h5>.*?من سعر : <strong>\s*([\d.]+)</strong> الى سعر : <strong>\s*([\d.]+)</strong>",h,re.S):
+  n=n.strip()
+  if n.startswith("برتقال بلد"): cat="fruit"
+  if n.startswith("بلط"): cat="fish"
+  items.append({"name":n,"unit":un.strip(),"lo":float(lo),"hi":float(hi),"cat":cat})
+ return date,items
 SOURCES=[src_ikhtarly,src_server]
-GROUPS=[("food","أسعار المواد الغذائية الأساسية في مصر","أرز|مصري سكر زيت|طعام مكرونة شعرية عدس فول|مدمس|معلب=مدمس|معلب صلصة|طماطم شاي|ناعم سمن|نباتي دقيق|أبيض".split()),
-("meat","أسعار اللحوم والدواجن والألبان في مصر","بيض فرخة|كاملة صدور|فراخ لحم|مفروم جبنة|بيضاء جبنة|رومي لبن|كامل|الدسم=كامل|الدسم".split()),
-("veg","أسعار الخضار في مصر","بطاطس بصل طماطم ثوم خيار جزر كوسة فلفل ليمون".split())]
+GROUPS=[("food","أسعار المواد الغذائية الأساسية في مصر","أرز|مصري سكر زيت|طعام مكرونة شعرية عدس فول|مدمس|معلب=مدمس|معلب صلصة|طماطم شاي|ناعم سمن|نباتي دقيق|أبيض بيض جبنة|بيضاء جبنة|رومي لبن|كامل|الدسم=كامل|الدسم".split()),
+("meat","أسعار اللحوم والدواجن والأسماك في مصر","فرخة|كاملة صدور|فراخ لحم|مفروم".split())]
 try:
  merged={};date=""
  for src in SOURCES:
@@ -64,6 +74,12 @@ try:
    for n,x in items.items():
     if n not in merged or x["price"]<merged[n]["price"]: merged[n]=x
   except Exception as e: print("source fail",src.__name__,e)
+ try:
+  ob_date,ob=src_obour()
+ except Exception as e:
+  print("source fail src_obour",e);ob_date,ob="",[]
+ def ob_cards(cat):
+  return "".join(f"<article class=card><h3>{x['name']}</h3><p>جملة سوق العبور</p><p><b>{num(x['lo'])} - {num(x['hi'])} جنيه / {x['unit']}</b></p></article>" for x in ob if x["cat"]==cat)
  out=[]
  for gid,title,keys in GROUPS:
   cards_g=[]
@@ -71,7 +87,11 @@ try:
    disp,_,key=k.partition("=");disp=disp.replace("|"," ");key=(key or disp).replace("|"," ")
    x=merged.get(key)
    if x: cards_g.append(f"<article class=card><h3>{disp}</h3><p>أرخص سعر: {x['store']}</p><p><b>{num(x['price'])} جنيه / {x['unit']}</b></p></article>")
-  if cards_g: out.append(f"<section class=\"seo goods\" id=\"goods-{gid}\" hidden><h2>{title}</h2><p class=note>أرخص سعر في المتاجر الكبرى · آخر تحديث من مواقع المتاجر: {date}</p><div class=grid>"+"".join(cards_g)+"</div></section>")
+  extra=""
+  if gid=="meat" and ob_cards("fish"): extra=f"<h2>أسعار الأسماك والجمبري جملة سوق العبور</h2><p class=note>سعر الجملة من وإلى · تاريخ السوق: {ob_date}</p><div class=grid>"+ob_cards("fish")+"</div>"
+  if cards_g or extra: out.append(f"<section class=\"seo goods\" id=\"goods-{gid}\" hidden><h2>{title}</h2><p class=note>أرخص سعر في المتاجر الكبرى · آخر تحديث من مواقع المتاجر: {date}</p><div class=grid>"+"".join(cards_g)+"</div>"+extra+"</section>")
+ if ob_cards("veg"):
+  out.append(f"<section class=\"seo goods\" id=\"goods-veg\" hidden><h2>أسعار الخضار والفاكهة جملة سوق العبور</h2><p class=note>سعر الجملة من وإلى حسب المزاد الصباحي · تاريخ السوق: {ob_date}</p><div class=grid>"+ob_cards("veg")+"</div><h2>أسعار الفاكهة جملة سوق العبور</h2><div class=grid>"+ob_cards("fruit")+"</div></section>")
  if out:
   s=open("egypt/index.html").read()
   s=re.sub(r"<!--GOODS-->.*?<!--/GOODS-->","<!--GOODS-->"+"".join(out)+"<!--/GOODS-->",s,flags=re.S)
