@@ -10,7 +10,7 @@
   "dir": "rtl",
   "icons": [
     {
-      "src": "../orcaxo-icon.png",
+      "src": "../orcaxo-icon.png?v=3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
