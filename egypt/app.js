@@ -43,9 +43,10 @@ async function loadNews() {
 loadNews();
 document.querySelectorAll("[data-kind]").forEach(button => {
   button.addEventListener("click", () => {
-    const isNews = button.dataset.kind === "news";
-    document.getElementById("news-section").hidden = !isNews;
-    document.querySelectorAll("#rates,.tools,.calc").forEach(el => el.hidden = isNews);
+    const k = button.dataset.kind;
+    document.getElementById("news-section").hidden = k !== "news";
+    document.querySelectorAll(".goods").forEach(el => el.hidden = el.id !== "goods-" + k);
+    document.querySelectorAll("#rates,.tools,.calc").forEach(el => el.hidden = ["news","food","meat","veg"].includes(k));
   });
 });
 

@@ -43,29 +43,38 @@ sec="<!--SNAP-HOME--><section class=section><h2>أهم أسعار العملات
 s=open("index.html").read()
 s=re.sub(r"<!--SNAP-HOME-->.*?<!--/SNAP-HOME-->",sec,s,flags=re.S)
 open("index.html","w").write(s);print("home ok",len(items))
-try:
+def src_ikhtarly():
  req=urllib.request.Request("https://ikhtarly.com/offers?c=EG",headers={"User-Agent":"Mozilla"})
  h=urllib.request.urlopen(req,timeout=20).read().decode("utf8","ignore")
  date=(re.search(r"آخر تحديث من مواقع المتاجر: ([^·<]+)",h) or [None,""])[1].strip()
  t=re.sub(r"<[^>]+>"," ",h)
- found={n.strip():(st.strip(),pr,un) for n,st,pr,un in re.findall(r"(\S+(?: \S+)?)\s+الأرخص: ([^·]+)· ([\d.]+) ج\.م / (\S+)",t)}
- FIX={"مدمس معلب":"فول مدمس معلب","كامل الدسم":"لبن كامل الدسم"}
- GROUPS=[("أسعار المواد الغذائية الأساسية في مصر","أرز مصري سكر زيت|طعام مكرونة شعرية عدس مدمس|معلب صلصة|طماطم شاي|ناعم سمن|نباتي دقيق|أبيض".split()),
- ("أسعار اللحوم والدواجن والألبان في مصر","بيض فرخة|كاملة صدور|فراخ لحم|مفروم جبنة|بيضاء جبنة|رومي كامل|الدسم".split()),
- ("أسعار الخضار في مصر","بطاطس بصل".split())]
+ return date,{n.strip():{"price":float(pr),"unit":un,"store":st.strip()} for n,st,pr,un in re.findall(r"(\S+(?: \S+)?)\s+الأرخص: ([^·]+)· ([\d.]+) ج\.م / (\S+)",t)}
+def src_server():
+ d=json.load(urllib.request.urlopen("https://api.orcaxo.com/api/goods/eg/",timeout=15))
+ return d.get("date",""),{x["name"]:{"price":float(x["price"]),"unit":x.get("unit","كجم"),"store":x.get("store","")} for x in d.get("items",[])}
+SOURCES=[src_ikhtarly,src_server]
+GROUPS=[("food","أسعار المواد الغذائية الأساسية في مصر","أرز|مصري سكر زيت|طعام مكرونة شعرية عدس فول|مدمس|معلب=مدمس|معلب صلصة|طماطم شاي|ناعم سمن|نباتي دقيق|أبيض".split()),
+("meat","أسعار اللحوم والدواجن والألبان في مصر","بيض فرخة|كاملة صدور|فراخ لحم|مفروم جبنة|بيضاء جبنة|رومي لبن|كامل|الدسم=كامل|الدسم".split()),
+("veg","أسعار الخضار في مصر","بطاطس بصل طماطم ثوم خيار جزر كوسة فلفل ليمون".split())]
+try:
+ merged={};date=""
+ for src in SOURCES:
+  try:
+   d,items=src();date=date or d
+   for n,x in items.items():
+    if n not in merged or x["price"]<merged[n]["price"]: merged[n]=x
+  except Exception as e: print("source fail",src.__name__,e)
  out=[]
- for title,keys in GROUPS:
+ for gid,title,keys in GROUPS:
   cards_g=[]
   for k in keys:
-   n=k.replace("|"," ")
-   if n in found:
-    st,pr,un=found[n]
-    cards_g.append(f"<article class=card><h3>{FIX.get(n,n)}</h3><p>أرخص سعر: {st}</p><p><b>{num(pr)} جنيه / {un}</b></p></article>")
-  if cards_g:
-   out.append(f"<section class=seo><h2>{title}</h2><p class=note>أرخص سعر في المتاجر الكبرى · آخر تحديث من مواقع المتاجر: {date}</p><div class=grid>"+"".join(cards_g)+"</div></section>")
+   disp,_,key=k.partition("=");disp=disp.replace("|"," ");key=(key or disp).replace("|"," ")
+   x=merged.get(key)
+   if x: cards_g.append(f"<article class=card><h3>{disp}</h3><p>أرخص سعر: {x['store']}</p><p><b>{num(x['price'])} جنيه / {x['unit']}</b></p></article>")
+  if cards_g: out.append(f"<section class=\"seo goods\" id=\"goods-{gid}\" hidden><h2>{title}</h2><p class=note>أرخص سعر في المتاجر الكبرى · آخر تحديث من مواقع المتاجر: {date}</p><div class=grid>"+"".join(cards_g)+"</div></section>")
  if out:
   s=open("egypt/index.html").read()
   s=re.sub(r"<!--GOODS-->.*?<!--/GOODS-->","<!--GOODS-->"+"".join(out)+"<!--/GOODS-->",s,flags=re.S)
-  open("egypt/index.html","w").write(s);print("goods ok",len(out))
+  open("egypt/index.html","w").write(s);print("goods ok",len(out),len(merged))
 except Exception as e:
  print("goods fail",e)
